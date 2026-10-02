@@ -1,0 +1,16 @@
+# Meccanismi di estensione
+
+Il progetto è costruito attorno a diverse interfacce che permettono di aggiungere nuovo comportamento senza modificare le classi esistenti:
+
+| Interfaccia | Dove si trova | Implementazioni attuali | Come estenderla |
+|---|---|---|---|
+| Effect | core.model.effect | StatModifier, Confusion | Creare una nuova classe che implementa Effect |
+| Obstacle | core.model.world | Door | Creare una nuova classe (es. Puzzle) |
+| Behavior | core.model.character | PatrolBehavior | Creare una nuova classe (es. RandomBehavior) |
+| Condition | core.model.interaction | HasItemCondition | Creare una nuova classe |
+| Reward | core.model.interaction | TakeItemReward, TrustReward, KnowledgeReward | Creare una nuova classe |
+| GameAction | core.action | MoveAction, UseKeyAction, ReadAction, UsePillAction, TalkAction | Creare una nuova classe |
+
+## Estendibilità su più dispositivi
+
+`core` (modello, azioni) non dipende da nessun altro package: non conosce né l'interfaccia grafica (`ui`) né la persistenza (`persistence`). Una futura versione mobile o web richiederebbe solo un nuovo package sotto `ui` che usi le stesse classi di `core`, senza modificarle.
