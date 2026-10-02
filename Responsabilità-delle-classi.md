@@ -1,0 +1,53 @@
+# Responsabilità delle classi
+
+## core.model.character
+
+- **Stat**: enum delle statistiche della protagonista (carisma, forza, percezione, agilità).
+- **StatBlock**: valori base e modificatori temporanei di ogni statistica; calcola il valore effettivo.
+- **Player**: identità e statistiche della protagonista.
+- **Npc**: identità e descrizione di un personaggio non giocante.
+- **Behavior**: contratto per il movimento autonomo di una guardia.
+- **Guard**: una guardia che pattuglia, delegando il movimento a un Behavior.
+- **PatrolBehavior**: muove una guardia lungo un percorso fisso di stanze.
+
+## core.model.effect
+
+- **Effect**: contratto per un effetto temporaneo applicabile a uno StatBlock.
+- **StatModifier**: aumenta o riduce una statistica per un numero di turni.
+- **Confusion**: riduce una o più statistiche legate al disorientamento.
+
+## core.model.item
+
+- **Item**: contratto per un oggetto raccoglibile.
+- **Pill**: applica un Effect quando usata.
+- **Key**: sblocca un Obstacle con lo stesso codice.
+- **Readable**: contratto per un contenuto leggibile che sblocca una conoscenza.
+- **Document**: un documento raccoglibile e leggibile.
+
+## core.model.world
+
+- **Room**: una stanza, con le sue uscite verso altre stanze.
+- **Obstacle**: contratto per qualcosa che blocca un passaggio.
+- **Door**: una porta apribile con un codice/chiave corrispondente.
+- **Position**: la posizione corrente della protagonista.
+
+## core.model.state
+
+- **GameState**: stato dinamico della partita — protagonista, posizione, inventario, conoscenze sbloccate, fiducia verso gli NPC, effetti attivi.
+
+## core.model.interaction
+
+- **Condition**: contratto per una condizione verificabile sullo stato di gioco.
+- **HasItemCondition**: verifica il possesso di un oggetto.
+- **Reward**: contratto per una ricompensa concessa al giocatore.
+- **TakeItemReward / TrustReward / KnowledgeReward**: tolgono un oggetto, aumentano la fiducia, sbloccano una conoscenza.
+- **Request**: un favore richiesto da un NPC, completabile una sola volta.
+
+## core.action
+
+- **GameAction**: contratto per un'azione del giocatore.
+- **MoveAction**: sposta il giocatore tra stanze.
+- **UseKeyAction**: usa una chiave su un ostacolo.
+- **ReadAction**: legge un Readable dall'inventario.
+- **UsePillAction**: usa una pillola, applicandone l'effetto.
+- **TalkAction**: parla con un NPC, tentando di soddisfare una sua Request.
