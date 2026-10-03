@@ -10,6 +10,8 @@ Il progetto è costruito attorno a diverse interfacce che permettono di aggiunge
 | Condition | core.model.interaction | HasItemCondition | Creare una nuova classe |
 | Reward | core.model.interaction | TakeItemReward, TrustReward, KnowledgeReward | Creare una nuova classe |
 | GameAction | core.action | MoveAction, UseKeyAction, ReadAction, UsePillAction, TalkAction | Creare una nuova classe |
+| DetectionRule | core.rule | SameRoomDetectionRule | Creare una nuova classe (es. basata su distanza/raggio visivo) |
+| CapturePolicy | core.rule | ReturnToRoomCapturePolicy | Creare una nuova classe, o comporre più CapturePolicy insieme |
 
 ## Estendibilità su più dispositivi
 
