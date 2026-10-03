@@ -58,3 +58,13 @@
 - **SameRoomDetectionRule**: individua la protagonista se si trova nella stessa stanza della guardia.
 - **CapturePolicy**: contratto per decidere cosa succede quando la protagonista viene scoperta.
 - **ReturnToRoomCapturePolicy**: riporta la protagonista in una stanza designata, senza far perdere oggetti o conoscenze già ottenuti.
+
+## core.event
+
+- **EventType**: tipi di evento emessi dal motore di gioco.
+- **GameEvent**: un evento con tipo e messaggio descrittivo.
+- **GameEventListener**: contratto per chi vuole essere notificato degli eventi.
+
+## controller
+
+- **GameController**: orchestra un turno di gioco — esegue l'azione del giocatore, fa avanzare effetti e guardie, verifica la cattura, notifica gli ascoltatori.
