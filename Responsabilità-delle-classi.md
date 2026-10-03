@@ -51,3 +51,10 @@
 - **ReadAction**: legge un Readable dall'inventario.
 - **UsePillAction**: usa una pillola, applicandone l'effetto.
 - **TalkAction**: parla con un NPC, tentando di soddisfare una sua Request.
+
+## core.rule
+
+- **DetectionRule**: contratto per decidere se una guardia individua la protagonista.
+- **SameRoomDetectionRule**: individua la protagonista se si trova nella stessa stanza della guardia.
+- **CapturePolicy**: contratto per decidere cosa succede quando la protagonista viene scoperta.
+- **ReturnToRoomCapturePolicy**: riporta la protagonista in una stanza designata, senza far perdere oggetti o conoscenze già ottenuti.
