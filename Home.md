@@ -8,8 +8,6 @@ La protagonista è una bambina rinchiusa in un ospedale psichiatrico insieme al 
 
 ## Pagine della Wiki
 
-## Pagine della Wiki
-
 - [[Responsabilità delle classi]]
 - [[Meccanismi di estensione]]
 - Organizzazione dei dati e persistenza (in arrivo)
