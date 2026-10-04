@@ -68,3 +68,14 @@
 ## controller
 
 - **GameController**: orchestra un turno di gioco — esegue l'azione del giocatore, fa avanzare effetti e guardie, verifica la cattura, notifica gli ascoltatori.
+
+## ui.swing
+
+- **GameWindow**: finestra principale, mostra titolo/menu/gioco tramite CardLayout; gestisce il focus della tastiera tra i pannelli.
+
+## ui.swing.panel
+
+- **TitlePanel**: schermata iniziale, invita a premere un tasto per continuare.
+- **MenuPanel**: menu principale (nuova partita, carica partita e guida non ancora implementate, esci).
+- **GamePanel**: contiene GameCanvas e un log testuale degli eventi.
+- **GameCanvas**: vista grafica della stanza corrente; il personaggio si muove con frecce/WASD, con transizione visiva tra stanze. La posizione a schermo è puramente cosmetica, il modello di gioco ragiona solo per stanze.
