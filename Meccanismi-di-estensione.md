@@ -16,3 +16,5 @@ Il progetto è costruito attorno a diverse interfacce che permettono di aggiunge
 ## Estendibilità su più dispositivi
 
 `core` (modello, azioni) non dipende da nessun altro package: non conosce né l'interfaccia grafica (`ui`) né la persistenza (`persistence`). Una futura versione mobile o web richiederebbe solo un nuovo package sotto `ui` che usi le stesse classi di `core`, senza modificarle.
+
+Le coordinate usate da GameCanvas per disegnare il movimento del personaggio sono puramente cosmetiche e vivono solo nella UI: non fanno parte del modello di gioco (GameState, Room), che continua a ragionare solo per stanze. È per questo che DetectionRule (vedi sopra) non le utilizza ancora.
