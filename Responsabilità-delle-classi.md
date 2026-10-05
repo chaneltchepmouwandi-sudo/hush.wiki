@@ -79,3 +79,8 @@
 - **MenuPanel**: menu principale (nuova partita, carica partita e guida non ancora implementate, esci).
 - **GamePanel**: contiene GameCanvas e un log testuale degli eventi.
 - **GameCanvas**: vista grafica della stanza corrente; il personaggio si muove con frecce/WASD, con transizione visiva tra stanze. La posizione a schermo è puramente cosmetica, il modello di gioco ragiona solo per stanze.
+
+## content
+
+- **LevelData / RoomData / ExitData / ObstacleData**: rappresentazioni grezze (DTO) della struttura di un livello così come appare nel JSON; usate solo per il parsing.
+- **LevelLoader**: legge un file JSON e costruisce le vere Room del dominio, collegando le uscite e creando gli Obstacle corrispondenti.
