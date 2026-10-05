@@ -13,6 +13,10 @@ Il progetto è costruito attorno a diverse interfacce che permettono di aggiunge
 | DetectionRule | core.rule | SameRoomDetectionRule | Creare una nuova classe (es. basata su distanza/raggio visivo) |
 | CapturePolicy | core.rule | ReturnToRoomCapturePolicy | Creare una nuova classe, o comporre più CapturePolicy insieme |
 
+## Organizzazione dei dati
+
+Le definizioni statiche del mondo di gioco (stanze, collegamenti, ostacoli) sono separate dal codice e vivono in file JSON sotto `src/main/resources/content`. `LevelLoader` li legge tramite Gson e costruisce gli oggetti del dominio corrispondenti. Aggiungere un nuovo livello significa aggiungere un nuovo file JSON, senza scrivere codice Java aggiuntivo. Nuovi tipi di ostacolo si aggiungono con un nuovo `case` nel metodo `createObstacle` di `LevelLoader`.
+
 ## Estendibilità su più dispositivi
 
 `core` (modello, azioni) non dipende da nessun altro package: non conosce né l'interfaccia grafica (`ui`) né la persistenza (`persistence`). Una futura versione mobile o web richiederebbe solo un nuovo package sotto `ui` che usi le stesse classi di `core`, senza modificarle.
