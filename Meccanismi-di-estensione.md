@@ -22,3 +22,5 @@ Le definizioni statiche del mondo di gioco (stanze, collegamenti, ostacoli) sono
 `core` (modello, azioni) non dipende da nessun altro package: non conosce né l'interfaccia grafica (`ui`) né la persistenza (`persistence`). Una futura versione mobile o web richiederebbe solo un nuovo package sotto `ui` che usi le stesse classi di `core`, senza modificarle.
 
 Le coordinate usate da GameCanvas per disegnare il movimento del personaggio sono puramente cosmetiche e vivono solo nella UI: non fanno parte del modello di gioco (GameState, Room), che continua a ragionare solo per stanze. È per questo che DetectionRule (vedi sopra) non le utilizza ancora.
+
+Nuovi tipi di ostacolo si aggiungono con un nuovo `case` nel metodo `createObstacle` di `LevelLoader`. Lo stesso pattern vale per nuovi tipi di Condition e Reward, aggiunti con un nuovo `case` nei metodi corrispondenti di `NpcLoader`.
