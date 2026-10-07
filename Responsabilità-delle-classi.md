@@ -80,7 +80,12 @@
 - **GamePanel**: contiene GameCanvas e un log testuale degli eventi.
 - **GameCanvas**: vista grafica della stanza corrente; il personaggio si muove con frecce/WASD, con transizione visiva tra stanze. La posizione a schermo è puramente cosmetica, il modello di gioco ragiona solo per stanze.
 
-## content
+## content.level
 
 - **LevelData / RoomData / ExitData / ObstacleData**: rappresentazioni grezze (DTO) della struttura di un livello così come appare nel JSON; usate solo per il parsing.
 - **LevelLoader**: legge un file JSON e costruisce le vere Room del dominio, collegando le uscite e creando gli Obstacle corrispondenti.
+
+## content.npc
+
+- **NpcData / NpcListData / RequestData / ConditionData / RewardData**: rappresentazioni grezze (DTO) di NPC e delle loro eventuali richieste, così come appaiono nel JSON.
+- **NpcLoader**: legge un file JSON e costruisce i veri Npc del dominio, oltre alle Request associate (tenute separate da Npc per non far dipendere core.model.character da core.model.interaction).
