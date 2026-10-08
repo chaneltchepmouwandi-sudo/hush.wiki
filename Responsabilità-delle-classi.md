@@ -50,7 +50,7 @@
 - **UseKeyAction**: usa una chiave su un ostacolo.
 - **ReadAction**: legge un Readable dall'inventario.
 - **UsePillAction**: usa una pillola, applicandone l'effetto.
-- **TalkAction**: parla con un NPC, tentando di soddisfare una sua Request.
+- **TalkAction**: parla con un NPC; se ha una Request prova a soddisfarla, altrimenti mostra la sua descrizione.
 
 ## core.rule
 
@@ -67,7 +67,7 @@
 
 ## controller
 
-- **GameController**: orchestra un turno di gioco — esegue l'azione del giocatore, fa avanzare effetti e guardie, verifica la cattura, notifica gli ascoltatori.
+- **GameController**: orchestra un turno di gioco — esegue l'azione del giocatore, fa avanzare effetti e guardie, verifica la cattura, espone gli NPC nella stanza corrente, notifica gli ascoltatori.
 
 ## ui.swing
 
@@ -77,7 +77,7 @@
 
 - **TitlePanel**: schermata iniziale, invita a premere un tasto per continuare.
 - **MenuPanel**: menu principale (nuova partita, carica partita e guida non ancora implementate, esci).
-- **GamePanel**: contiene GameCanvas e un log testuale degli eventi.
+- **GamePanel**: contiene GameCanvas, un pulsante "Parla con..." per ogni NPC nella stanza corrente, e un log testuale degli eventi.
 - **GameCanvas**: vista grafica della stanza corrente; il personaggio si muove con frecce/WASD, con transizione visiva tra stanze. La posizione a schermo è puramente cosmetica, il modello di gioco ragiona solo per stanze.
 
 ## content.level
@@ -90,3 +90,4 @@
 
 - **NpcData / NpcListData / RequestData / ConditionData / RewardData**: rappresentazioni grezze (DTO) di NPC e delle loro eventuali richieste, così come appaiono nel JSON.
 - **NpcLoader**: legge un file JSON e costruisce i veri Npc del dominio, oltre alle Request associate (tenute separate da Npc per non far dipendere core.model.character da core.model.interaction).
+- **NpcContent**: risultato del caricamento degli NPC — gli Npc e le Request associate, indicizzate per id dell'NPC.
