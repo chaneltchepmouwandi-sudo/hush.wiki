@@ -5,7 +5,7 @@
 - **Stat**: enum delle statistiche della protagonista (carisma, forza, percezione, agilità).
 - **StatBlock**: valori base e modificatori temporanei di ogni statistica; calcola il valore effettivo.
 - **Player**: identità e statistiche della protagonista.
-- **Npc**: identità e descrizione di un personaggio non giocante.
+- **Npc**: identità, descrizione e posizione (stanza) di un personaggio non giocante.
 - **Behavior**: contratto per il movimento autonomo di una guardia.
 - **Guard**: una guardia che pattuglia, delegando il movimento a un Behavior.
 - **PatrolBehavior**: muove una guardia lungo un percorso fisso di stanze.
