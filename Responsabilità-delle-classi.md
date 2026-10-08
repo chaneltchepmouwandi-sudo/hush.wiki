@@ -84,6 +84,7 @@
 
 - **LevelData / RoomData / ExitData / ObstacleData**: rappresentazioni grezze (DTO) della struttura di un livello così come appare nel JSON; usate solo per il parsing.
 - **LevelLoader**: legge un file JSON e costruisce le vere Room del dominio, collegando le uscite e creando gli Obstacle corrispondenti.
+- **Level**: risultato del caricamento di un livello — stanza di partenza e tutte le stanze indicizzate per id.
 
 ## content.npc
 
