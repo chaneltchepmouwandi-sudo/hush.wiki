@@ -33,7 +33,7 @@
 
 ## core.model.state
 
-- **GameState**: stato dinamico della partita — protagonista, posizione, inventario, oggetti ancora presenti nelle stanze, conoscenze sbloccate, fiducia verso gli NPC, effetti attivi.
+- **GameState**: stato dinamico della partita — protagonista, posizione, inventario, oggetti ancora presenti nelle stanze, conoscenze sbloccate, fiducia verso gli NPC, effetti attivi, richieste completate.
 
 ## core.model.interaction
 
@@ -41,7 +41,7 @@
 - **HasItemCondition**: verifica il possesso di un oggetto.
 - **Reward**: contratto per una ricompensa concessa al giocatore.
 - **TakeItemReward / TrustReward / KnowledgeReward**: tolgono un oggetto, aumentano la fiducia, sbloccano una conoscenza.
-- **Request**: un favore richiesto da un NPC, completabile una sola volta.
+- **Request**: un favore richiesto da un NPC; senza stato proprio, chiede a GameState se è già stata completata.
 
 ## core.action
 
