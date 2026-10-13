@@ -17,6 +17,8 @@ Il progetto è costruito attorno a diverse interfacce che permettono di aggiunge
 
 Le definizioni statiche del mondo di gioco (stanze, collegamenti, ostacoli) sono separate dal codice e vivono in file JSON sotto `src/main/resources/content`. `LevelLoader` li legge tramite Gson e costruisce gli oggetti del dominio corrispondenti. Aggiungere un nuovo livello significa aggiungere un nuovo file JSON, senza scrivere codice Java aggiuntivo. Nuovi tipi di ostacolo si aggiungono con un nuovo `case` nel metodo `createObstacle` di `LevelLoader`.
 
+Tutto lo stato dinamico della partita (inventario, oggetti nelle stanze, conoscenze, fiducia, effetti attivi, richieste completate) è centralizzato in GameState. Le classi di definizione statica (Room, Npc, Request) non hanno stato proprio che cambi nel tempo: questo renderà `persistence` più semplice, perché basterà serializzare un unico oggetto.
+
 ## Estendibilità su più dispositivi
 
 `core` (modello, azioni) non dipende da nessun altro package: non conosce né l'interfaccia grafica (`ui`) né la persistenza (`persistence`). Una futura versione mobile o web richiederebbe solo un nuovo package sotto `ui` che usi le stesse classi di `core`, senza modificarle.
