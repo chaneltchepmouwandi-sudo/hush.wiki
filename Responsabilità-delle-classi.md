@@ -97,3 +97,11 @@
 
 - **ItemData / ItemListData**: rappresentazioni grezze (DTO) degli oggetti raccoglibili così come appaiono nel JSON.
 - **ItemLoader**: legge un file JSON e costruisce i veri Item del dominio, raggruppati per stanza.
+- **ItemContent**: risultato del caricamento degli oggetti — raggruppati per stanza (per posizionarli a inizio partita) e indicizzati per id (per ricostruire un salvataggio).
+
+## persistence
+
+- **GameSnapshot**: istantanea serializzabile dello stato dinamico della partita (solo id e valori primitivi).
+- **SaveRepository**: contratto per salvare e caricare un'istantanea.
+- **JsonSaveRepository**: implementazione su file JSON, con un unico slot di salvataggio.
+- **GameStateMapper**: converte tra GameState (oggetti veri) e GameSnapshot (serializzabile), usando le stanze e gli oggetti già caricati da content per ricostruire i riferimenti.
