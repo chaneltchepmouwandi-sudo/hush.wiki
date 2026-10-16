@@ -12,6 +12,7 @@ Il progetto è costruito attorno a diverse interfacce che permettono di aggiunge
 | GameAction | core.action | MoveAction, UseKeyAction, ReadAction, UsePillAction, TalkAction | Creare una nuova classe |
 | DetectionRule | core.rule | SameRoomDetectionRule | Creare una nuova classe (es. basata su distanza/raggio visivo) |
 | CapturePolicy | core.rule | ReturnToRoomCapturePolicy | Creare una nuova classe, o comporre più CapturePolicy insieme |
+| SaveRepository | persistence | JsonSaveRepository | Creare una nuova classe (es. salvataggio su database, su più slot) |
 
 ## Organizzazione dei dati
 
@@ -26,3 +27,7 @@ Tutto lo stato dinamico della partita (inventario, oggetti nelle stanze, conosce
 Le coordinate usate da GameCanvas per disegnare il movimento del personaggio sono puramente cosmetiche e vivono solo nella UI: non fanno parte del modello di gioco (GameState, Room), che continua a ragionare solo per stanze. È per questo che DetectionRule (vedi sopra) non le utilizza ancora.
 
 Nuovi tipi di ostacolo si aggiungono con un nuovo `case` nel metodo `createObstacle` di `LevelLoader`. Lo stesso pattern vale per nuovi tipi di Condition e Reward, aggiunti con un nuovo `case` nei metodi corrispondenti di `NpcLoader`.
+
+## Persistenza
+
+Lo stato dinamico della partita (GameState) viene convertito in un GameSnapshot serializzabile tramite GameStateMapper, e salvato come file JSON da JsonSaveRepository. Il salvataggio è esplicito (pulsante "Salva partita" in gioco) e a slot singolo. Gli effetti attivi non vengono ancora salvati: dopo un caricamento sono considerati scaduti (vedi TODO in GameSnapshot).
