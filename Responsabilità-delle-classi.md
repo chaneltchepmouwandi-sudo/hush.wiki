@@ -52,6 +52,7 @@
 - **UsePillAction**: usa una pillola, applicandone l'effetto.
 - **TalkAction**: parla con un NPC; se ha una Request prova a soddisfarla, altrimenti mostra la sua descrizione.
 - **PickUpAction**: raccoglie un oggetto dalla stanza corrente, spostandolo nell'inventario.
+- **TryUnlockAction**: prova ad aprire l'ostacolo in una direzione usando ogni chiave posseduta dal giocatore.
 
 ## core.rule
 
@@ -73,6 +74,7 @@
 ## ui.swing
 
 - **GameWindow**: finestra principale, mostra titolo/menu/gioco tramite CardLayout; gestisce il focus della tastiera tra i pannelli.
+- **UiTheme**: colori e stili condivisi da tutte le schermate, per un aspetto visivo coerente.
 
 ## ui.swing.panel
 
