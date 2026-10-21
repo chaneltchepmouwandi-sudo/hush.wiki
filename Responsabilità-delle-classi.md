@@ -63,13 +63,13 @@
 
 ## core.event
 
-- **EventType**: tipi di evento emessi dal motore di gioco.
+- **EventType**: tipi di evento emessi dal motore di gioco: risultato di un'azione, cattura del giocatore e fine del turno (per aggiornare le viste dopo che effetti e guardie sono avanzati).
 - **GameEvent**: un evento con tipo e messaggio descrittivo.
 - **GameEventListener**: contratto per chi vuole essere notificato degli eventi.
 
 ## controller
 
-- **GameController**: orchestra un turno di gioco — esegue l'azione del giocatore, fa avanzare effetti e guardie, verifica la cattura, espone NPC e oggetti nella stanza corrente, notifica gli ascoltatori.
+- **GameController**: orchestra un turno di gioco — esegue l'azione del giocatore, fa avanzare effetti e guardie, verifica la cattura, espone gli NPC e gli oggetti nella stanza corrente, notifica gli ascoltatori e la fine del turno.
 
 ## ui.swing
 
@@ -82,6 +82,7 @@
 - **MenuPanel**: menu principale (nuova partita, carica partita e guida non ancora implementate, esci).
 - **GamePanel**: contiene GameCanvas, un pulsante "Parla con..." per ogni NPC e "Raccogli..." per ogni oggetto nella stanza corrente, e un log testuale degli eventi.
 - **GameCanvas**: vista grafica della stanza corrente; il personaggio si muove con frecce/WASD, con transizione visiva tra stanze. La posizione a schermo è puramente cosmetica, il modello di gioco ragiona solo per stanze.
+- **StatusPanel**: pannello laterale con statistiche (valore effettivo e modificatori temporanei), fiducia degli NPC e inventario; si ridisegna a ogni evento leggendo lo stato dal controller.
 
 ## content.level
 
