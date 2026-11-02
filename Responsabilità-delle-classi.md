@@ -80,7 +80,7 @@
 
 - **TitlePanel**: schermata iniziale, invita a premere un tasto per continuare.
 - **MenuPanel**: menu principale (nuova partita, carica partita e guida non ancora implementate, esci).
-- **GamePanel**: contiene GameCanvas, un pulsante "Parla con..." per ogni NPC e "Raccogli..." per ogni oggetto nella stanza corrente, e un log testuale degli eventi.
+- **GamePanel**: contiene GameCanvas e StatusPanel, un pulsante "Parla con..." per ogni NPC, "Raccogli..." per ogni oggetto, "Apri verso..." per ogni passaggio bloccato e "Usa..." per ogni pillola in inventario, un pulsante per salvare e un log testuale degli eventi.degli eventi.
 - **GameCanvas**: vista grafica della stanza corrente; il personaggio si muove con frecce/WASD, con transizione visiva tra stanze. La posizione a schermo è puramente cosmetica, il modello di gioco ragiona solo per stanze.
 - **StatusPanel**: pannello laterale con statistiche (valore effettivo e modificatori temporanei), fiducia degli NPC e inventario; si ridisegna a ogni evento leggendo lo stato dal controller.
 
@@ -99,8 +99,9 @@
 ## content.item
 
 - **ItemData / ItemListData**: rappresentazioni grezze (DTO) degli oggetti raccoglibili così come appaiono nel JSON.
-- **ItemLoader**: legge un file JSON e costruisce i veri Item del dominio, raggruppati per stanza.
+- **ItemLoader**: legge un file JSON e costruisce i veri Item del dominio (oggetti generici, chiavi, pillole con il loro Effect), raggruppati per stanza e indicizzati per id.
 - **ItemContent**: risultato del caricamento degli oggetti — raggruppati per stanza (per posizionarli a inizio partita) e indicizzati per id (per ricostruire un salvataggio).
+- **EffectData / PenaltyData**: rappresentazioni grezze (DTO) dell'effetto di una pillola così come appare nel JSON.
 
 ## persistence
 
