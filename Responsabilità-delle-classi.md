@@ -41,7 +41,9 @@
 - **HasItemCondition**: verifica il possesso di un oggetto.
 - **Reward**: contratto per una ricompensa concessa al giocatore.
 - **TakeItemReward / TrustReward / KnowledgeReward**: tolgono un oggetto, aumentano la fiducia, sbloccano una conoscenza.
-- **Request**: un favore richiesto da un NPC; senza stato proprio, chiede a GameState se è già stata completata.
+- **Request**: un favore richiesto da un NPC, con le sue battute; senza stato proprio, chiede a GameState se è già stata completata.
+- **StatCondition**: verifica che una statistica della protagonista abbia almeno un certo valore effettivo, modificatori temporanei compresi.
+- **Dialogue**: le battute di un NPC per una sua Request (in attesa, soddisfatta, già completata), con valori di default.
 
 ## core.action
 
@@ -50,7 +52,7 @@
 - **UseKeyAction**: usa una chiave su un ostacolo.
 - **ReadAction**: legge un Readable dall'inventario.
 - **UsePillAction**: usa una pillola, applicandone l'effetto.
-- **TalkAction**: parla con un NPC; se ha una Request prova a soddisfarla, altrimenti mostra la sua descrizione.
+- **TalkAction**: parla con un NPC; se ha una Request prova a soddisfarla e risponde con le battute della Request, altrimenti mostra la sua descrizione.
 - **PickUpAction**: raccoglie un oggetto dalla stanza corrente, spostandolo nell'inventario.
 - **TryUnlockAction**: prova ad aprire l'ostacolo in una direzione usando ogni chiave posseduta dal giocatore.
 
@@ -92,7 +94,7 @@
 
 ## content.npc
 
-- **NpcData / NpcListData / RequestData / ConditionData / RewardData**: rappresentazioni grezze (DTO) di NPC e delle loro eventuali richieste, così come appaiono nel JSON.
+- **NpcData / NpcListData / RequestData / ConditionData / RewardData / DialogueData**: rappresentazioni grezze (DTO) di NPC, richieste e battute così come appaiono nel JSON.
 - **NpcLoader**: legge un file JSON e costruisce i veri Npc del dominio, oltre alle Request associate (tenute separate da Npc per non far dipendere core.model.character da core.model.interaction).
 - **NpcContent**: risultato del caricamento degli NPC — gli Npc e le Request associate, indicizzate per id dell'NPC.
 
