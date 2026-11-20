@@ -7,7 +7,7 @@ Il progetto è costruito attorno a diverse interfacce che permettono di aggiunge
 | Effect | core.model.effect | StatModifier, Confusion | Creare una nuova classe che implementa Effect |
 | Obstacle | core.model.world | Door | Creare una nuova classe (es. Puzzle) |
 | Behavior | core.model.character | PatrolBehavior | Creare una nuova classe (es. RandomBehavior) |
-| Condition | core.model.interaction | HasItemCondition | Creare una nuova classe |
+| Condition | core.model.interaction | HasItemCondition, StatCondition | Creare una nuova classe e aggiungere un `case` in `createCondition` di `NpcLoader` |
 | Reward | core.model.interaction | TakeItemReward, TrustReward, KnowledgeReward | Creare una nuova classe |
 | GameAction | core.action | MoveAction, UseKeyAction, ReadAction, UsePillAction, TalkAction | Creare una nuova classe |
 | DetectionRule | core.rule | SameRoomDetectionRule | Creare una nuova classe (es. basata su distanza/raggio visivo) |
@@ -16,10 +16,21 @@ Il progetto è costruito attorno a diverse interfacce che permettono di aggiunge
 
 ## Organizzazione dei dati
 
-Le definizioni statiche del mondo di gioco (stanze, collegamenti, ostacoli) sono separate dal codice e vivono in file JSON sotto `src/main/resources/content`. `LevelLoader` li legge tramite Gson e costruisce gli oggetti del dominio corrispondenti. Aggiungere un nuovo livello significa aggiungere un nuovo file JSON, senza scrivere codice Java aggiuntivo. Nuovi tipi di ostacolo si aggiungono con un nuovo `case` nel metodo `createObstacle` di `LevelLoader`.
+Le definizioni statiche del mondo di gioco (stanze, collegamenti, ostacoli, NPC, richieste, oggetti, pillole) sono separate dal codice e vivono in file JSON sotto `src/main/resources/content` (`level1.json`, `npcs.json`, `items.json`). Ogni file è letto da un loader (`LevelLoader`, `NpcLoader`, `ItemLoader`) tramite Gson, che costruisce gli oggetti del dominio corrispondenti. Aggiungere un nuovo livello, un nuovo NPC o un nuovo oggetto significa modificare i file JSON, senza scrivere codice Java aggiuntivo.
 
-Tutto lo stato dinamico della partita (inventario, oggetti nelle stanze, conoscenze, fiducia, effetti attivi, richieste completate) è centralizzato in GameState. Le classi di definizione statica (Room, Npc, Request) non hanno stato proprio che cambi nel tempo: questo renderà `persistence` più semplice, perché basterà serializzare un unico oggetto.
+Quando serve un nuovo *tipo* di contenuto, si aggiunge un `case` nel metodo del loader che traduce il campo `type` del JSON nella classe del dominio:
 
+| Cosa aggiungere | Dove | Tipi attuali |
+|---|---|---|
+| Tipo di ostacolo | `createObstacle` in `LevelLoader` | `door` |
+| Tipo di oggetto | `createItem` in `ItemLoader` | `generic`, `key`, `pill` |
+| Tipo di effetto | `createEffect` in `ItemLoader` | `statModifier`, `confusion` |
+| Tipo di condizione | `createCondition` in `NpcLoader` | `hasItem`, `statAtLeast` |
+| Tipo di ricompensa | `createReward` in `NpcLoader` | `takeItem`, `trust`, `knowledge` |
+
+Ad esempio `statAtLeast`, la condizione sul valore minimo di una statistica, è stata aggiunta con un `case` in `createCondition`, senza modificare `Request` né `TalkAction`.
+
+Tutto lo stato dinamico della partita (inventario, oggetti nelle stanze, conoscenze, fiducia, effetti attivi, richieste completate) è centralizzato in `GameState`. Le classi di definizione statica (`Room`, `Npc`, `Request`) non hanno stato proprio che cambi nel tempo: questo rende `persistence` più semplice, perché basta serializzare un unico oggetto.
 ## Estendibilità su più dispositivi
 
 `core` (modello, azioni) non dipende da nessun altro package: non conosce né l'interfaccia grafica (`ui`) né la persistenza (`persistence`). Una futura versione mobile o web richiederebbe solo un nuovo package sotto `ui` che usi le stesse classi di `core`, senza modificarle.
