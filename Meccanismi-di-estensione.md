@@ -23,7 +23,7 @@ Quando serve un nuovo *tipo* di contenuto, si aggiunge un `case` nel metodo del 
 | Cosa aggiungere | Dove | Tipi attuali |
 |---|---|---|
 | Tipo di ostacolo | `createObstacle` in `LevelLoader` | `door` |
-| Tipo di oggetto | `createItem` in `ItemLoader` | `generic`, `key`, `pill` |
+| Tipo di oggetto | `createItem` in `ItemLoader` | `generic`, `key`, `pill`, `document` |
 | Tipo di effetto | `createEffect` in `ItemLoader` | `statModifier`, `confusion` |
 | Tipo di condizione | `createCondition` in `NpcLoader` | `hasItem`, `statAtLeast` |
 | Tipo di ricompensa | `createReward` in `NpcLoader` | `takeItem`, `trust`, `knowledge` |
