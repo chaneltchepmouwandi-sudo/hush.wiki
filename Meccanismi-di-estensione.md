@@ -16,7 +16,8 @@ Il progetto è costruito attorno a diverse interfacce che permettono di aggiunge
 
 ## Organizzazione dei dati
 
-Le definizioni statiche del mondo di gioco (stanze, collegamenti, ostacoli, NPC, richieste, oggetti, pillole) sono separate dal codice e vivono in file JSON sotto `src/main/resources/content` (`level1.json`, `npcs.json`, `items.json`). Ogni file è letto da un loader (`LevelLoader`, `NpcLoader`, `ItemLoader`) tramite Gson, che costruisce gli oggetti del dominio corrispondenti. Aggiungere un nuovo livello, un nuovo NPC o un nuovo oggetto significa modificare i file JSON, senza scrivere codice Java aggiuntivo.
+Le definizioni statiche del mondo di gioco (stanze, collegamenti, ostacoli, NPC, richieste, oggetti, pillole) sono separate dal codice e vivono in file JSON sotto `src/main/resources/content` (`level1.json`, `npcs.json`, `items.json`, `player.json`). Ogni file è letto da un loader (`LevelLoader`, `NpcLoader`, `ItemLoader`) tramite Gson, che costruisce gli oggetti del dominio corrispondenti. Aggiungere un nuovo livello, un nuovo NPC o un nuovo oggetto significa modificare i file JSON, senza scrivere codice Java aggiuntivo.
+Le statistiche iniziali della protagonista si cambiano modificando `player.json`, senza toccare il codice.
 
 Quando serve un nuovo *tipo* di contenuto, si aggiunge un `case` nel metodo del loader che traduce il campo `type` del JSON nella classe del dominio:
 
