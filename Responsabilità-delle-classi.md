@@ -19,10 +19,11 @@
 ## core.model.item
 
 - **Item**: contratto per un oggetto raccoglibile.
-- **Pill**: applica un Effect quando usata.
+- **Pill**: trasporta un Effect; non lo applica da sola (lo fa UsePillAction tramite GameState, così l'effetto scade dopo i turni previsti).
 - **Key**: sblocca un Obstacle con lo stesso codice.
 - **Readable**: contratto per un contenuto leggibile che sblocca una conoscenza.
 - **Document**: un documento raccoglibile e leggibile.
+- **GenericItem**: oggetto senza comportamento proprio, usato come oggetto da consegnare (es. il peluche di Nadia).
 
 ## core.model.world
 
@@ -49,9 +50,8 @@
 
 - **GameAction**: contratto per un'azione del giocatore.
 - **MoveAction**: sposta il giocatore tra stanze.
-- **UseKeyAction**: usa una chiave su un ostacolo.
 - **ReadAction**: legge un Readable dall'inventario.
-- **UsePillAction**: usa una pillola, applicandone l'effetto.
+- **UsePillAction**: usa una pillola: passa l'effetto a GameState e la toglie dall'inventario.
 - **TalkAction**: parla con un NPC; se ha una Request prova a soddisfarla e risponde con le battute della Request, altrimenti mostra la sua descrizione.
 - **PickUpAction**: raccoglie un oggetto dalla stanza corrente, spostandolo nell'inventario.
 - **TryUnlockAction**: prova ad aprire l'ostacolo in una direzione usando ogni chiave posseduta dal giocatore.
@@ -75,7 +75,7 @@
 
 ## ui.swing
 
-- **GameWindow**: finestra principale, mostra titolo/menu/gioco tramite CardLayout; gestisce il focus della tastiera tra i pannelli.
+- **GameWindow**: finestra principale; mostra titolo, menu, guida e partita tramite CardLayout, gestisce il focus della tastiera tra i pannelli e costruisce la partita solo quando il giocatore la sceglie.
 - **UiTheme**: colori e stili condivisi da tutte le schermate, per un aspetto visivo coerente.
 
 ## ui.swing.panel
@@ -118,3 +118,7 @@
 - **SaveRepository**: contratto per salvare e caricare un'istantanea.
 - **JsonSaveRepository**: implementazione su file JSON, con un unico slot di salvataggio.
 - **GameStateMapper**: converte tra GameState (oggetti veri) e GameSnapshot (serializzabile), usando le stanze e gli oggetti già caricati da content per ricostruire i riferimenti.
+
+## Main
+
+- **Main**: punto di avvio; carica i contenuti, prepara il salvataggio e apre la finestra, senza contenere logica di gioco.
